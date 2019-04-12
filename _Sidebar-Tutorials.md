@@ -5,7 +5,7 @@
 
 [ROS MACE Setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup)
 
-[MACE "Living and Breathing" Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-%22Living-and-Breathing%22-Test)
+[MACE Living and Breathing Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-Living-and-Breathing-Test)
 
 
 

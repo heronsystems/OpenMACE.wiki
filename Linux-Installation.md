@@ -171,5 +171,5 @@ If successful, the MACE GUI will run, and you should see a blank map similar to 
 ROS can be used to simulate worlds and sensors. Steps to set up ROS and configure various vehicles can be found in the [ROS Setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup) wiki page.
 
 
-# <a name="run-mace"></a> MACE "Living and Breathing" test
-To test your installation, you can run a simple test with a simulated vehicle connected to a MACE instance, which can be displayed and controlled via the MACE GUI. This test is outlined in the [MACE "Living and Breathing" Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-%22Living-and-Breathing%22-Test) wiki page.
+# <a name="run-mace"></a> MACE Living and Breathing test
+To test your installation, you can run a simple test with a simulated vehicle connected to a MACE instance, which can be displayed and controlled via the MACE GUI. This test is outlined in the [MACE Living and Breathing Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-Living-and-Breathing-Test) wiki page.
