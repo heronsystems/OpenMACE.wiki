@@ -17,15 +17,15 @@ A common development environment for researchers is [MATLAB](https://www.mathwor
 ## <a name="setup-prereqs"></a> Prerequisites
 This test assumes that you have installed MACE and the supporting libraries. Due to the fact that ROS is currently only stable on Linux distributions, this test assumes that it will be run on a Linux distribution with ROS installed. If you have yet to do so, install MACE by following the steps outlined on the following page:
 
-- [Linux Installation](https://github.com/heronsystems/OpenMACERTA/wiki/Linux-Installation)
+- [Linux Installation](https://github.com/heronsystems/OpenMACE/wiki/Linux-Installation)
 
-Once MACE is installed, make sure to build the MACE ROS simulation environment. Follow the steps outlined on the [ROS MACE Setup](https://github.com/heronsystems/OpenMACERTA/wiki/ROS-MACE-Setup) page. Install ROS and build the `catkin_sim_environment` as described.
+Once MACE is installed, make sure to build the MACE ROS simulation environment. Follow the steps outlined on the [ROS MACE Setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup) page. Install ROS and build the `catkin_sim_environment` as described.
 
 It is also assumed that you have access to a MATLAB license with the [Robotics System Toolbox](https://www.mathworks.com/hardware-support/robot-operating-system.html). The Robotics systems toolbox provides support for ROS in MATLAB. In addition to the toolbox, you must install a support package for MATLAB in order to generate custom messages required by the ROS <-> MACE interface. Instructions for installing the MATLAB support packages can be found here: [Install Robotics System Toolbox Add-Ons](https://www.mathworks.com/help/robotics/ug/install-robotics-system-toolbox-support-packages.html).
 
 **NOTE: If the installation of the add ons fails, follow the instructions on this [Bug Report](https://www.mathworks.com/support/bugreports/1741173) to fix the issue.
 
-For this test, we are also going to be using a simulated Ardupilot vehicle. Follow the steps on the [Ardupilot Simulation](https://github.com/heronsystems/OpenMACERTA/wiki/ArduPilot-Simulation) for installation and setup instructions.
+For this test, we are also going to be using a simulated Ardupilot vehicle. Follow the steps on the [Ardupilot Simulation](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation) for installation and setup instructions.
 
 ## <a name="setup-mace"></a> MACE setup
 For this test, we want to launch MACE with a Vehicle Comms module for a simulated vehicle as well as a ROS module. Open the default MACE configuration file (`MACE/MaceSetup_Configs/Default.xml`) and replace the contents with the following XML configuration:

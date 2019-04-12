@@ -31,7 +31,7 @@ If you choose to install Qt using a method other than the online installer, you 
 If you wish to use the packaged user interface, you will need to install [NodeJS](https://nodejs.org/en/) for your platform as well as [Yarn](https://yarnpkg.com/en/docs/getting-started). For NodeJS, download the recommended installer and follow the default steps. Do the same for Yarn.
 
 ## ArduPilot SITL Simulation
-If you wish to use a MAVLink simulated vehicle, the ArduPilot simulation has been used extensively with MACE. To install, follow the instructions [HERE](https://github.com/heronsystems/OpenMACERTA/wiki/ArduPilot-Simulation).
+If you wish to use a MAVLink simulated vehicle, the ArduPilot simulation has been used extensively with MACE. To install, follow the instructions [HERE](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation).
 
 # <a name="build"></a> Build Steps
 ## <a name="digimesh"></a> Digimesh Library
@@ -111,7 +111,7 @@ export PATH=$PATH:/home/puffin/_code/MACE/lib
 Make sure to change the paths to where you cloned MACE (i.e. replace `/home/puffin/_code` with your directory structure). Also, run `source ~/.bashrc` for the changes to take effect.
 
 ### <a name="installing-tools"></a> Tools libraries
-Prior to building MACE, there are third party Tools libraries that must be installed. Follow the instructions on the wiki to install each library ([Installing Tools Libraries](https://github.com/heronsystems/OpenMACERTA/wiki/Installing-Tools-Libraries));
+Prior to building MACE, there are third party Tools libraries that must be installed. Follow the instructions on the wiki to install each library ([Installing Tools Libraries](https://github.com/heronsystems/OpenMACE/wiki/Installing-Tools-Libraries));
 
 
 ### <a name="mace-build"></a> Building the MACE application
@@ -168,8 +168,8 @@ If successful, the MACE GUI will run, and you should see a blank map similar to 
 ![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
 
 # <a name="ros-setup"></a> (Optional) ROS Setup
-ROS can be used to simulate worlds and sensors. Steps to set up ROS and configure various vehicles can be found in the [ROS Setup](https://github.com/heronsystems/OpenMACERTA/wiki/ROS-MACE-Setup) wiki page.
+ROS can be used to simulate worlds and sensors. Steps to set up ROS and configure various vehicles can be found in the [ROS Setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup) wiki page.
 
 
 # <a name="run-mace"></a> MACE "Living and Breathing" test
-To test your installation, you can run a simple test with a simulated vehicle connected to a MACE instance, which can be displayed and controlled via the MACE GUI. This test is outlined in the [MACE "Living and Breathing" Test](https://github.com/heronsystems/OpenMACERTA/wiki/MACE-%22Living-and-Breathing%22-Test) wiki page.
+To test your installation, you can run a simple test with a simulated vehicle connected to a MACE instance, which can be displayed and controlled via the MACE GUI. This test is outlined in the [MACE "Living and Breathing" Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-%22Living-and-Breathing%22-Test) wiki page.

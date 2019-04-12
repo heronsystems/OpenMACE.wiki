@@ -20,13 +20,13 @@ Before compiling MACE from source, you will need a few things. First, you will n
 
 ![QtInstaller](https://github.com/heronsystems/MACE/blob/master/docs/images/QtInstaller.png)
 
-If you choose to install Qt using a method other than the online installer, you may need to install [MinGW](http://mingw.org/)manually. To install MinGW, follow the steps on our wiki page [HERE](https://github.com/heronsystems/OpenMACERTA/wiki/Installing-MinGW-on-Windows).
+If you choose to install Qt using a method other than the online installer, you may need to install [MinGW](http://mingw.org/)manually. To install MinGW, follow the steps on our wiki page [HERE](https://github.com/heronsystems/OpenMACE/wiki/Installing-MinGW-on-Windows).
 
 ## MACE User Interface
 If you wish to use the packaged user interface, you will need to install [NodeJS](https://nodejs.org/en/) for your platform as well as [Yarn](https://yarnpkg.com/en/docs/getting-started). For NodeJS, download the recommended installer and follow the default steps. Do the same for Yarn.
 
 ## ArduPilot SITL Simulation
-If you wish to use a MAVLink simulated vehicle, the ArduPilot simulation has been used extensively with MACE. To install, follow the instructions [HERE](https://github.com/heronsystems/OpenMACERTA/wiki/ArduPilot-Simulation).
+If you wish to use a MAVLink simulated vehicle, the ArduPilot simulation has been used extensively with MACE. To install, follow the instructions [HERE](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation).
 
 # <a name="build"></a> Build Steps
 ## <a name="digimesh"></a> Digimesh Library
@@ -69,7 +69,7 @@ $ cd C:/Code
 $ git clone https://github.com/heronsystems/MACE
 ```
 ### <a name="installing-tools"></a> Tools libraries
-Prior to building MACE, there are third party Tools libraries that must be installed. Follow the instructions on the wiki to install each library ([Installing Tools Libraries](https://github.com/heronsystems/OpenMACERTA/wiki/Installing-Tools-Libraries));
+Prior to building MACE, there are third party Tools libraries that must be installed. Follow the instructions on the wiki to install each library ([Installing Tools Libraries](https://github.com/heronsystems/OpenMACE/wiki/Installing-Tools-Libraries));
 
 ### <a name="mace-env-vars"></a> MACE Environment Variables
 Similar to the MACEDigiWrapper, we must add an environment variable to build MACE (see the [Digimesh Environment Variables](#digimesh-env-vars) section above). Add an environment variable `MACE_ROOT` set to that root such that `%MACE_ROOT%/include` and `%MACE_ROOT%/lib` resolves to the appropriate directories.
@@ -110,4 +110,4 @@ If successful, the MACE GUI will run, and you should see a blank map similar to 
 
 
 # <a name="run-mace"></a> MACE "Living and Breathing" test
-To test your installation, you can run a simple test with a simulated vehicle connected to a MACE instance, which can be displayed and controlled via the MACE GUI. This test is outlined in the [MACE "Living and Breathing" Test](https://github.com/heronsystems/OpenMACERTA/wiki/MACE-%22Living-and-Breathing%22-Test) wiki page.
+To test your installation, you can run a simple test with a simulated vehicle connected to a MACE instance, which can be displayed and controlled via the MACE GUI. This test is outlined in the [MACE "Living and Breathing" Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-%22Living-and-Breathing%22-Test) wiki page.

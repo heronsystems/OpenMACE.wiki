@@ -9,8 +9,8 @@
 # <a name="mace"></a> Prerequisites
 This test assumes that you have installed MACE and the supporting libraries. If you have yet to do so, install MACE by following the steps outlined in either of the following pages:
 
-- [Windows Installation](https://github.com/heronsystems/OpenMACERTA/wiki/Windows-Installation)
-- [Linux Installation](https://github.com/heronsystems/OpenMACERTA/wiki/Linux-Installation)
+- [Windows Installation](https://github.com/heronsystems/OpenMACE/wiki/Windows-Installation)
+- [Linux Installation](https://github.com/heronsystems/OpenMACE/wiki/Linux-Installation)
 
 # <a name="mace"></a> Running MACE
 ## <a name="mace-configuration-file"></a> MACE Configuration File
@@ -135,7 +135,7 @@ Change into the `ArduCopter` directory and run the `sim_vehicle.py` script with 
 $ cd ardupilot/ArduCopter
 $ sim_vehicle.py -I 1 --console --out=udp:192.168.1.21:14551 --custom-location=37.890425,-76.811910,0,240
 ```
-If you run multiple vehicles, the ID's set with the `-I` flag must be unique. In order to use this flag, make sure you have cloned the Heron Systems fork of the Ardupilot directory (see the note in the Installation section of the [ArduPilot Simulation](https://github.com/heronsystems/OpenMACERTA/wiki/ArduPilot-Simulation) wiki page).
+If you run multiple vehicles, the ID's set with the `-I` flag must be unique. In order to use this flag, make sure you have cloned the Heron Systems fork of the Ardupilot directory (see the note in the Installation section of the [ArduPilot Simulation](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation) wiki page).
 
 If successful, you should see a terminal window and "console" window appear that resemble the screenshot below:
 ![ArduPilotSim](https://github.com/heronsystems/MACE/blob/master/docs/images/ArduPilotSim.png)

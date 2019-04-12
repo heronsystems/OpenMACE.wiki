@@ -137,7 +137,7 @@ The above sections walked through how to build and run the basic MACE and SITL c
 2. Start a SITL container (with shared files)
 3. Start the MACE GUI (on the Host machine)
 
-The following steps assume that the MACE and SITL containers have been already built. We also assume the the MACE GUI has been installed on the Host machine. See the [MACE Install and Run Steps](https://github.com/heronsystems/OpenMACERTA/wiki/Install-and-Run#mace-build) to set up the GUI if it has not been previously set up.
+The following steps assume that the MACE and SITL containers have been already built. We also assume the the MACE GUI has been installed on the Host machine. See the [MACE Install and Run Steps](https://github.com/heronsystems/OpenMACE/wiki/Install-and-Run#mace-build) to set up the GUI if it has not been previously set up.
 
 ## <a name="sim-start-mace"></a> Start MACE Container
 We want to start the MACE container and share a local directory as before:

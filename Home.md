@@ -36,14 +36,14 @@ In the decentralized case, things become more complicated and more functionality
 The core concept of the centralized case remains intact—i.e. each vehicle’s MACE module needs to receive position and intended trajectory updates from the attached vehicle and those need to be disseminated between each vehicle in the MACE network. However, it is not necessarily the case that each vehicle has knowledge of the complete MACE network and/or operating space. To get a complete picture, as MACE instances communicate with each other the local copy of the environment that each vehicle must be updated from new data coming from vehicles that may not be in direct communication. In addition, you cannot assume that when a vehicle plans a path to steer clear of vehicles it knows about that a vehicle it is not aware of will not interfere with that trajectory. That is where a vehicle’s local obstacle avoidance comes into play—it must take over the immediate planning horizon to avoid unknown obstacles that any intermediate or global knowledge of the world hasn’t accounted for yet.
 
 ## <a name="getting-started"></a> Getting Started
-To get started using MACE, follow the steps on the [Install and Run](https://github.com/heronsystems/OpenMACERTA/wiki/Install-and-Run) page. From there, you can either clone and build on Linux or Windows. Currently, MACE has been tested on Ubuntu 16.04 and Windows. It has also been deployed on an ODROID XU4 running UbuntuMate (i.e. ARM processor).
+To get started using MACE, follow the steps on the [Install and Run](https://github.com/heronsystems/OpenMACE/wiki/Install-and-Run) page. From there, you can either clone and build on Linux or Windows. Currently, MACE has been tested on Ubuntu 16.04 and Windows. It has also been deployed on an ODROID XU4 running UbuntuMate (i.e. ARM processor).
 
 ### <a name="useful-links"></a>  Other Useful Links
-- [MACE-ArduPilot Simulation Setup](https://github.com/heronsystems/OpenMACERTA/wiki/ArduPilot-Simulation)
-- [Remote desktop to ODROID](https://github.com/heronsystems/OpenMACERTA/wiki/Remote-Desktop-into-ODROID)
-- [Generate Octomap from Gazebo World](https://github.com/heronsystems/OpenMACERTA/wiki/Generate-Octomap-from-Gazebo-world)
+- [MACE-ArduPilot Simulation Setup](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation)
+- [Remote desktop to ODROID](https://github.com/heronsystems/OpenMACE/wiki/Remote-Desktop-into-ODROID)
+- [Generate Octomap from Gazebo World](https://github.com/heronsystems/OpenMACE/wiki/Generate-Octomap-from-Gazebo-world)
 
 
 ### Deprecated pages
-- [ROS Vehicles setup](https://github.com/heronsystems/OpenMACERTA/wiki/ROS-Vehicles-Setup)
-- [Hector Quadrotor Sensors](https://github.com/heronsystems/OpenMACERTA/wiki/Hector-Quadrotor-Sensors)
+- [ROS Vehicles setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-Vehicles-Setup)
+- [Hector Quadrotor Sensors](https://github.com/heronsystems/OpenMACE/wiki/Hector-Quadrotor-Sensors)

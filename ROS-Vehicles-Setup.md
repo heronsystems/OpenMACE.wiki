@@ -149,7 +149,7 @@ In addition to upgrading Gazebo, the Kinect sensor in the hector quadrotor packa
 ```
 
 #### <a name="quadrotor-sensors"></a> Hector Quadrotor Sensors
-A rundown of the available sensors for Hector Quadrotor is located [HERE](https://github.com/heronsystems/OpenMACERTA/wiki/Hector-Quadrotor-Sensors)
+A rundown of the available sensors for Hector Quadrotor is located [HERE](https://github.com/heronsystems/OpenMACE/wiki/Hector-Quadrotor-Sensors)
 
 ## <a name="ros-ugvs"></a> ROS UGV Models
 ### <a name="turtlebot"></a> Turtlebot Installation

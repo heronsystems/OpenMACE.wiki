@@ -25,7 +25,7 @@ Note that this process does not print anything to the screen and may take a few 
 docker run -i -t ubuntu1604:mace_monte_carlo /bin/bash
 ```
 
-This will start the container. Once the container is started, change into the `OpenMACERTA` directory and make sure to pull the latest from the `Auction_Monte_Carlo_Sim` branch:
+This will start the container. Once the container is started, change into the `OpenMACE` directory and make sure to pull the latest from the `Auction_Monte_Carlo_Sim` branch:
 
 ```
 cd $MACE_ROOT
@@ -65,14 +65,14 @@ docker ps -a
 Take note of the `CONTAINER ID` field, as you will need it later. Navigate to a directory where you wish to copy the log files to on your host machine and run the following command:
 
 ```
-sudo docker cp CONTAINER_ID:/OpenMACERTA/logs/MonteCarlo/results/ .
+sudo docker cp CONTAINER_ID:/OpenMACE/logs/MonteCarlo/results/ .
 ```
 
-Once you are done copying over any log files, you can remove the log files from your container. Navigate to the `/OpenMACERTA/MaceSetup_Configs/AuctionMonteCarlo/python/config/` directory in the container and run `rm -rf *` to remove all log files. You should also clear the results directory: `rm -rf /OpenMACERTA/logs/MonteCarlo/results/` in preparation for the next set of runs.
+Once you are done copying over any log files, you can remove the log files from your container. Navigate to the `/OpenMACE/MaceSetup_Configs/AuctionMonteCarlo/python/config/` directory in the container and run `rm -rf *` to remove all log files. You should also clear the results directory: `rm -rf /OpenMACE/logs/MonteCarlo/results/` in preparation for the next set of runs.
 
 ## Description
 
-A Monte-Carlo simulation can be run for the auction, available on the [Auction_Monte_Carlo_Sim](https://github.com/heronsystems/OpenMACERTA/tree/Auction_Monte_Carlo_Sim) branch. The simulation can be configured to test the auction under a variety of parameters. The recommended script to use is `RunMultipleLocalSims.py`, which runs simulations over a range of bundle sizes, assignment limits, number of tasks, and number of agents.
+A Monte-Carlo simulation can be run for the auction, available on the [Auction_Monte_Carlo_Sim](https://github.com/heronsystems/OpenMACE/tree/Auction_Monte_Carlo_Sim) branch. The simulation can be configured to test the auction under a variety of parameters. The recommended script to use is `RunMultipleLocalSims.py`, which runs simulations over a range of bundle sizes, assignment limits, number of tasks, and number of agents.
 
 The scripts to run Monte-Carlo simulations are located in:
 
@@ -201,6 +201,6 @@ Note that the **`ScriptPort`** parameter in the config file for each worker shou
 
 ## Details
 
-A worker waits for a command from the master process which instructs it on how to generate the appropriate MACE config file, and then launches MACE. The MACE instance in the [Auction_Monte_Carlo_Sim](https://github.com/heronsystems/OpenMACERTA/tree/Auction_Monte_Carlo_Sim) branch has been modified such that it will exit upon determining that consensus was reached, which is based on whether a sufficient amount of time has passed since the last auction message was sent or received. The workers monitor their corresponding MACE instance, and report back to the master process when the instance quits, or otherwise crashes or times out. The worker also sends the auction log output to the master.
+A worker waits for a command from the master process which instructs it on how to generate the appropriate MACE config file, and then launches MACE. The MACE instance in the [Auction_Monte_Carlo_Sim](https://github.com/heronsystems/OpenMACE/tree/Auction_Monte_Carlo_Sim) branch has been modified such that it will exit upon determining that consensus was reached, which is based on whether a sufficient amount of time has passed since the last auction message was sent or received. The workers monitor their corresponding MACE instance, and report back to the master process when the instance quits, or otherwise crashes or times out. The worker also sends the auction log output to the master.
 
 For each run, the master instructs the workers to launch a MACE instance with the specified configuration. It waits for all workers to complete the run before starting the next run. Upon completing all runs, the master extracts the auction running time from the log file output and averages it over all runs. This is done for various other statistics logged by each MACE instance as well. The logs are also saved, in case additional analysis is desirable.

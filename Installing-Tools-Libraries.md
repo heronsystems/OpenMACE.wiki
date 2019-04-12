@@ -1,7 +1,7 @@
 The majority of the the external libraries that support MACE are housed in the tools folder of this project. They should be built in the following order to ensure that the dependencies are met. First, you should sync with the submodules if MACE has not been pulled recursively. This can be accomplished by running the following commands:
 
 In Windows the FCL tool requires MinGW64 to compile successfully.
-See instructions [Here](https://github.com/heronsystems/OpenMACERTA/wiki/Installing-MinGW-on-Windows) for how to install MinGW in Windows. Change directories into the `MACE/tools` directory and initialize the git submodules.
+See instructions [Here](https://github.com/heronsystems/OpenMACE/wiki/Installing-MinGW-on-Windows) for how to install MinGW in Windows. Change directories into the `MACE/tools` directory and initialize the git submodules.
 
 ```
 $ cd $MACE_ROOT/tools

@@ -1,7 +1,7 @@
 The Gazebo plugin used to generate the octomap .bt file was ported from the [rotors_simulator](https://github.com/ethz-asl/rotors_simulator) package. Since it was the only piece of the package that was being used, it was moved into the MACE build tree to remove a dependency on the `rotors_simulator` libraries.
 
 ## Prerequisites
-The only prerequisites are that ROS is installed (see [HERE](http://wiki.ros.org/kinetic/Installation/Ubuntu) for install steps) and the catkin build environment is set up (see the Build Steps [HERE](https://github.com/heronsystems/OpenMACERTA/wiki/ROS-MACE-Setup#building)).
+The only prerequisites are that ROS is installed (see [HERE](http://wiki.ros.org/kinetic/Installation/Ubuntu) for install steps) and the catkin build environment is set up (see the Build Steps [HERE](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup#building)).
 
 ## Configuring .world file
 To use the plugin, you need to edit your desired .world file to recognize the plugin. Simply open your .world file in a text editor and add the following line just before the final `<world>` tag (i.e. in between the `<world>` tags):

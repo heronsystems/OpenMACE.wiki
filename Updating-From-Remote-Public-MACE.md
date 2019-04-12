@@ -7,8 +7,8 @@ $git remote -v
 ```
 which should be accompanied by
 ```
-origin https://github.com/heronsystems/OpenMACERTA.git(fetch)
-origin https://github.com/heronsystems/OpenMACERTA.git(push)
+origin https://github.com/heronsystems/OpenMACE.git(fetch)
+origin https://github.com/heronsystems/OpenMACE.git(push)
 public https://github.com/heronsystems/MACE.git(fetch)
 public https://github.com/heronsystems/MACE.git(push)
 ```
