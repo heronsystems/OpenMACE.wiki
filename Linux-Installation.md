@@ -1,6 +1,7 @@
 # Table of Contents
-- [Prerequisites](#prereqs)
-- [Build Steps](#build)
+- [Automated Build](#automated-build)
+- [Manual Build Steps](#manual-build)
+  - [Prerequisites](#prereqs)
   - [DigiMesh Library](#digimesh)
     - [Build](#digimesh-build)
     - [Environment Variables](#digimesh-env-vars)
@@ -12,7 +13,23 @@
 - [(Optional) ROS Setup](#ros-setup)
 - [Running MACE](#run-mace)
 
-# <a name="prereqs"></a> Prerequisites
+# <a name="automated-build"></a> Automated Build Steps
+For ease of installation on Ubuntu 16.04, a set of installation scripts are included to build the repository along with some prerequisites. To install the prerequisites, first run the `installPrereqs.sh` script as sudo:
+
+```
+sudo ./intallPrereqs.sh -r
+```
+Note that the `-r` option is included to install ROS Kinetic on Ubuntu 16.04. If you do not wish to install ROS, simply omit this flag. 
+
+Once the prerequisites are installed, run the `installOpenMACE.sh` script:
+
+```
+./intsallOpenMACE.sh -t -g
+```
+If this is the first time installing OpenMACE, make sure to include the `-t` flag to build the tools libraries. If you re-run this script after making code changes, you can omit this flag. The `-g` flag installs the default GUI. If a different GUI is being used or you are building the GUI separately, omit this flag. 
+
+# <a name="manual-build"></a> Manual Build Steps
+## <a name="prereqs"></a> Prerequisites
 Prior to building on Linux, you should make sure that your distribution is up to date. Run `sudo apt-get update && sudo apt-get upgrade` prior to running anything of the following steps.
 
 ## Build tools
@@ -33,7 +50,6 @@ If you wish to use the packaged user interface, you will need to install [NodeJS
 ## ArduPilot SITL Simulation
 If you wish to use a MAVLink simulated vehicle, the ArduPilot simulation has been used extensively with MACE. To install, follow the instructions [HERE](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation).
 
-# <a name="build"></a> Build Steps
 ## <a name="digimesh"></a> Digimesh Library
 Clone the Digimesh library distributed by Heron Systems by navigating to wherever you wish to clone the repository. An example would be /_code. In a command prompt:
 ```
