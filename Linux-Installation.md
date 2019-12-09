@@ -17,14 +17,14 @@
 For ease of installation on Ubuntu 16.04, a set of installation scripts are included to build the repository along with some prerequisites. To install the prerequisites, first run the `installPrereqs.sh` script as sudo:
 
 ```
-sudo ./intallPrereqs.sh -r
+sudo ./installPrereqs.sh -r
 ```
 Note that the `-r` option is included to install ROS Kinetic on Ubuntu 16.04. If you do not wish to install ROS, simply omit this flag. 
 
 Once the prerequisites are installed, run the `installOpenMACE.sh` script:
 
 ```
-./intsallOpenMACE.sh -t -g
+./installOpenMACE.sh -t -g
 ```
 If this is the first time installing OpenMACE, make sure to include the `-t` flag to build the tools libraries. If you re-run this script after making code changes, you can omit this flag. The `-g` flag installs the default GUI. If a different GUI is being used or you are building the GUI separately, omit this flag. 
 
