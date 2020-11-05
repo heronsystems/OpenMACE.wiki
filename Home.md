@@ -40,10 +40,10 @@ To get started using MACE, follow the steps on the [Install and Run](https://git
 
 ### <a name="useful-links"></a>  Other Useful Links
 - [MACE-ArduPilot Simulation Setup](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation)
-- [Remote desktop to ODROID](https://github.com/heronsystems/OpenMACE/wiki/Remote-Desktop-into-ODROID)
-- [Generate Octomap from Gazebo World](https://github.com/heronsystems/OpenMACE/wiki/Generate-Octomap-from-Gazebo-world)
 
 
 ### Deprecated pages
 - [ROS Vehicles setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-Vehicles-Setup)
 - [Hector Quadrotor Sensors](https://github.com/heronsystems/OpenMACE/wiki/Hector-Quadrotor-Sensors)
+- [Remote desktop to ODROID](https://github.com/heronsystems/OpenMACE/wiki/Remote-Desktop-into-ODROID)
+- [Generate Octomap from Gazebo World](https://github.com/heronsystems/OpenMACE/wiki/Generate-Octomap-from-Gazebo-world)
