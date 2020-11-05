@@ -7,7 +7,6 @@
     - [Environment Variables](#mace-env-vars)
     - [Build](#mace-build)
   - [MACE GUI](#gui)
-- [(Optional) ROS Setup](#ros-setup)
 - [Running MACE](#run-mace)
 
 # <a name="automated-build"></a> Automated Build Steps
