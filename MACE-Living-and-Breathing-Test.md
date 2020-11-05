@@ -157,7 +157,7 @@ If the configurations were set up correctly, you should see output similar to th
 You should also see a connected vehicle in the MACE GUI, similar to the screenshot below. 
 ![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle.png)
 
-If everything was set up correctly and you see a vehicle on the MACE GUI, try executing a simple command to ensure two-way communications are enabled. To start, we will execute a **Takeoff** command -- on the vehicle HUD on the right side of the screen, click the takeoff icon (circled in red in the below image) and then click the check mark to takeoff to the altitude shown. The vehicle should arm its motors and takeoff to a default of 10 meters (you can change the altitude in the pop up if you wish to climb to a different altitude)
+If everything was set up correctly and you see a vehicle on the MACE GUI, try executing a simple command to ensure two-way communications are enabled. To start, we will execute a **Takeoff** command -- on the vehicle HUD on the right side of the screen, click the takeoff icon (circled in red in the below image) and then click the takeoff icon in the pop-up to takeoff to the altitude shown. The vehicle should arm its motors and takeoff to a default of 10 meters (you can change the altitude in the pop up if you wish to climb to a different altitude)
 ![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle_takeoffcircle_withpopup.png)
 
 # <a name="troubleshooting"></a> Troubleshooting
