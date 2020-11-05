@@ -16,5 +16,3 @@ TODO
 
 [Generating MACE MAVLINK Definitions](https://github.com/heronsystems/OpenMACE/wiki/Generating-MACE-MAVLINK-Definitions)
 
-[Docker](https://github.com/heronsystems/OpenMACE/wiki/Docker)
-
