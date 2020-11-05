@@ -107,7 +107,7 @@ If the command executed correctly, you will see text similar to that shown below
 
 
 # <a name="gui"></a> Running the MACE GUI
-The GUI loads a separate JSON configuration file located in the root MACE_Frontend directory (`MACE_Frontend/config.json`). Make sure that the `map_port` value equals the `SendPort` value of the MACE config file. An example configuration is shown below for a connection with the MACE instance we started above:
+The GUI loads a separate JSON configuration file located in the config MACE_Frontend directory (`MACE_Frontend/config/config.json`). Make sure that the `map_port` value equals the `SendPort` value of the MACE config file. An example configuration is shown below for a connection with the MACE instance we started above:
 
 ```json
 { "map_port": 8080 }
@@ -217,7 +217,7 @@ For Case #2, this typically means the IP and port combinations are incorrect for
 	</Parameter>
    </Module>
 ```
-Then on the GUI side, open the `config.json` file in the root directory of `MACE/MACE_Frontend`. This configuration should mimic the ports in the MACE XML file, and in the case of a local setup matching the above MACE Ground station setup, the file should look like:
+Then on the GUI side, open the `config.json` file in the `MACE/MACE_Frontend/config` directory. This configuration should mimic the ports in the MACE XML file, and in the case of a local setup matching the above MACE Ground station setup, the file should look like:
 ```json
 { "map_port": 8080 }
 ```
