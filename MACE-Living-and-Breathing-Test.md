@@ -1,8 +1,9 @@
 # Table of Contents
 - [Running MACE](#mace)
-- [Running the MACE GUI](#gui)
+- [Running MACE](#running-mace)
   - [Running with Qt Creator IDE](#mace-qt)
   - [Running from command line](#mace-command-line)
+- [Running the MACE GUI](#gui)
 - [Running a simulated vehicle](#simulated-vehicle)
 - [Troubleshooting](#troubleshooting)
 
