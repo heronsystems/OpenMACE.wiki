@@ -125,9 +125,7 @@ If successful, the MACE GUI will run, and you should see a blank map similar to 
 
 ![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
 
-If MACE starts up correctly using the XML configuration file from above, you should see something similar to the screenshot below.
-
-![NoVehicles](https://github.com/heronsystems/MACE/blob/master/docs/images/NoVehicles.png)
+If MACE starts up correctly using the XML configuration file from above, MACE currently does not print anything new to the console as there is no vehicle started.
 
 
 # <a name="simulated-vehicle"></a> Running a simulated vehicle
