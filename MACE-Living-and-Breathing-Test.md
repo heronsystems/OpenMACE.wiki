@@ -162,24 +162,23 @@ If everything was set up correctly and you see a vehicle on the MACE GUI, try ex
 
 # <a name="troubleshooting"></a> Troubleshooting
 A common issue when running MACE with a vehicle and a GUI is not being able to see the vehicle on the GUI. There are a few common cases:
-1. If MACE has connection with the GUI, but NOT the vehicle, then MACE should be printing out "No vehicles currently available."
+1. If MACE has connection with the GUI, but NOT the vehicle, then MACE will only show its setup printouts. 
 2. If MACE has connection with the Vehicle, but NOT the GUI, then MACE should be printing things like "Failed to write Vehicle Heartbeat" (among other things).
-3. If MACE has connection with neither the GUI nor the Vehicle, then you shouldn't see anything printing in the MACE terminal
-
-In cases #2 and #3, the GUI console (which you can toggle by pressing Ctrl+Shift+I, or by going to View->Toggle Developer Tools) should be outputting "Socket Error: connect ECONNREFUSED <IP>:<PORT>". This basically means the GUI can't see MACE.
+3. Similar to #1, if MACE has connection with neither the GUI nor the Vehicle, then MACE will only show its setup printouts.
 
 ***
 
 For Case #1, first check that your MACE configuration file (default is `MACE/MaceSetup_Configs/Default.xml`) is pointing to the correct vehicle. For simulated vehicles, check the `UDPParameters` for the correct IP and port combination. This IP and port combination should match the IP and port that is being output from the ArduPilot simulation. For example, if the simulated vehicle was run via the following command:
 
 ```
-$ sim_vehicle.py --console -m --out=udp:127.0.0.1:14552 -I 2
+$ sim_vehicle.py --console -m --out=udp:127.0.0.1:14552 --instance=2 --sysid=2
 ```
 
 then the `VehicleComms` portion of the MACE configuration file would look like:
 
 ```xml
-  <Module Class="VehicleComms" Type="Ardupilot">
+  <Module Class="VehicleComms" Type="Arducopter">
+    <Parameter Name="ID">2</Parameter>
     <Parameter Name="ProtocolParameters">
       <Parameter Name="Name">Mavlink</Parameter>
       <Parameter Name="Version">V2</Parameter>
@@ -191,6 +190,16 @@ then the `VehicleComms` portion of the MACE configuration file would look like:
     <Parameter Name="ModuleParameters">
       <Parameter Name="AirborneInstance">false</Parameter>
     </Parameter>
+    <Parameter Name="LocalPositionParameters">
+      <Parameter Name="TransformAltitude">true</Parameter>
+    </Parameter>
+    <Parameter Name="EKFOrigin">
+      <Parameter Name="SetEKFOrigin">true</Parameter>
+      <Parameter Name="DuplicateToHome">false</Parameter>
+      <Parameter Name="Latitude">35.6212140</Parameter>
+      <Parameter Name="Longitude">-78.7992165</Parameter>
+      <Parameter Name="Altitude">0.0</Parameter>
+    </Parameter>
   </Module>
 ```
 If this does not resolve the issue, check that you are outputting the correct IP and port combination on the simulator. Run the command `output` in the ardupilot terminal and make sure your IP:Port combination is present. If it is not present, you can add it manually by running `output add <IP>:<PORT>`.
@@ -199,36 +208,20 @@ If this does not resolve the issue, check that you are outputting the correct IP
 
 For Case #2, this typically means the IP and port combinations are incorrect for the MACE configuration file and/or the GUI configuration file. For a GUI on the same machine as the MACE instance, the `GroundStation` module portion of the MACE configuration file should look like:
 ```xml
-    <Module Class="GroundStation" Type="NASAPhase2">
+   <Module Class="GroundStation" Type="NASAPhase2">
 	<Parameter Name="ID">1</Parameter>
 	<Parameter Name="MACEComms">
 		<Parameter Name="GUIHostAddress">127.0.0.1</Parameter>
-		<Parameter Name="ListenPort">5678</Parameter>
-		<Parameter Name="SendPort">1234</Parameter>
+		<Parameter Name="ListenPort">8082</Parameter>
+		<Parameter Name="SendPort">8080</Parameter>
 	</Parameter>
    </Module>
 ```
-Then on the GUI side, open the `GUIConfig.json` file in the root directory of MACE. This configuration should mimic the MACE XML file, and in the case of a local setup matching the above MACE Ground station setup, the file should look like:
+Then on the GUI side, open the `config.json` file in the root directory of `MACE/MACE_Frontend`. This configuration should mimic the ports in the MACE XML file, and in the case of a local setup matching the above MACE Ground station setup, the file should look like:
 ```json
-{
-    "MACEComms": {
-        "ipAddress": "127.0.0.1",
-		"listenPortNumber": 1234,
-		"sendPortNumber": 5678
-    },
-	"GUIInit": {
-		"mapCenter": {
-			"lat": 37.889246,
-			"lng": -76.814084
-		},
-		"mapZoom": 17
-	},
-	"VehicleSettings": {
-		"defaultTakeoffAlt": 10
-	}
-}
+{ "map_port": 8080 }
 ```
-Note that the send and listen ports of the GUI configuration are opposite of those in the MACE XML file. i.e. the send port for MACE should be the listen port for the GUI.
+Note that the `map_port` corresponds to where MACE is "sending" data to (i.e. the `SendPort` in the MACE XML file)
 
 ***
 
