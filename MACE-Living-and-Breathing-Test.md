@@ -1,6 +1,6 @@
 # Table of Contents
 - [Running MACE](#mace)
-- [Running MACE](#running-mace)
+- [Running MACE](#mace)
   - [Running with Qt Creator IDE](#mace-qt)
   - [Running from command line](#mace-command-line)
 - [Running the MACE GUI](#gui)
