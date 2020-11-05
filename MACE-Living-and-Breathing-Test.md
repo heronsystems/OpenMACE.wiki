@@ -14,34 +14,65 @@ This test assumes that you have installed MACE and the supporting libraries. If 
 
 # <a name="mace"></a> Running MACE
 ## <a name="mace-configuration-file"></a> MACE Configuration File
-Before you run MACE, you need to make sure your configuration file is set up properly. By default, MACE loads the `Default.xml` file, located in `MACE/MaceSetup_Configs/Default.xml`. For this test, we will edit this file to connect to a simulated vehicle and the MACE GUI. Open the `Default.xml` configuration file in any text editor and change the "ListenAddress" and "GUIHostAddress" in the configuration file to the IP of your machine. An example XML file is shown below:
+Before you run MACE, you need to make sure your configuration file is set up properly. By default, MACE loads the `Default.xml` file, located in `MACE/MaceSetup_Configs/Default.xml`. For this test, we will edit this file to connect to a simulated vehicle and the MACE GUI. Open the `Default.xml` configuration file in any text editor and change the "ListenAddress" in the `VehicleComms` module to the IP of your machine. Similarly, change the "GUIHostAddress" in the `GroundStation` module to the IP of your machine. An example XML file is shown below with "localhost" as the IP address:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<ModuleConfigurations MaceInstance="1">
-  <Module Class="VehicleComms" Type="Ardupilot">
+<ModuleConfigurations MaceInstance="0">
+    <GlobalParams>
+        <Parameter Name="GlobalOrigin">
+            <Parameter Name="Latitude">35.6212140</Parameter>
+            <Parameter Name="Longitude">-78.7992165</Parameter>
+            <Parameter Name="Altitude">0.0</Parameter>
+        </Parameter>
+        <Parameter Name="EnvironmentBoundary">
+        <Parameter Name="Vertices">(-35.359349, 149.154646),
+            (-35.359421, 149.160719)
+            (-35.363713, 149.162548)
+            (-35.365700, 149.155107)
+        </Parameter>
+        <Parameter Name="Type">soft</Parameter>
+        <Parameter Name="Name">YOU SHALL NOT PASS</Parameter>
+        </Parameter>
+        <Parameter Name="maceID">1</Parameter>
+    </GlobalParams>
+
+  <Module Class="VehicleComms" Type="Arduplane">
+    <Parameter Name="ID">1</Parameter>
     <Parameter Name="ProtocolParameters">
       <Parameter Name="Name">Mavlink</Parameter>
       <Parameter Name="Version">V2</Parameter>
     </Parameter>
 	<Parameter Name="UDPParameters">
-      <Parameter Name="ListenAddress">192.168.1.21</Parameter>
+      <Parameter Name="ListenAddress">127.0.0.1</Parameter>
       <Parameter Name="ListenPortNumber">14551</Parameter>
     </Parameter>
     <Parameter Name="ModuleParameters">
       <Parameter Name="AirborneInstance">false</Parameter>
+    </Parameter>
+    <Parameter Name="LocalPositionParameters">
+      <Parameter Name="TransformAltitude">true</Parameter>
+    </Parameter>
+    <Parameter Name="EKFOrigin">
+      <Parameter Name="SetEKFOrigin">true</Parameter>
+      <Parameter Name="DuplicateToHome">false</Parameter>
+      <Parameter Name="Latitude">35.6212140</Parameter>
+      <Parameter Name="Longitude">-78.7992165</Parameter>
+      <Parameter Name="Altitude">0.0</Parameter>
     </Parameter>
   </Module>
 
   <Module Class="GroundStation" Type="NASAPhase2">
 	<Parameter Name="ID">1</Parameter>
 	<Parameter Name="MACEComms">
-		<Parameter Name="GUIHostAddress">192.168.1.21</Parameter>
-		<Parameter Name="ListenPort">5678</Parameter>
-		<Parameter Name="SendPort">1234</Parameter>
+		<Parameter Name="GUIHostAddress">127.0.0.1</Parameter>
+		<Parameter Name="ListenPort">8082</Parameter>
+		<Parameter Name="SendPort">8080</Parameter>
 	</Parameter>
-   </Module>
+   </Module>    
+
 </ModuleConfigurations>
+
 ```
 
 Note that you would want to change the `ListenAddress` and `GUIHostAddress` to the correct IP addresses. If you are running a simulated vehicle and the GUI both on your local machine, change both addresses to the IP address of your local machine.
@@ -127,15 +158,19 @@ If there is a connection between the MACE GUI and the MACE instance that was sta
 To run a simulated vehicle, open a terminal and navigate to wherever `ardupilot` was cloned. **NOTE: On Windows, you will have to do this in a Cygwin temrinal, NOT the regular Windows command prompt**.
 
 Change into the `ArduCopter` directory and run the `sim_vehicle.py` script with a few arguments:
-- `-I`: denotes the vehicle ID
+- `--instance=`: denotes the vehicle instance ID for port setup
+- `--sysid=`: denotes the vehicle ID (i.e. sets the `SYSID_THISMAV` parameter)
 - `--out=udp=`: specify an IP:PORT combination. The IP should be set to the "ListenAddress" IP in the MACE XML configuration file, and the PORT should be set to the "ListenPortNumber" in the same configuration file
 - `--custom-location`: specify a location to start the vehicle at. Format is: `lat,lon,alt,heading`
 
 ```
 $ cd ardupilot/ArduCopter
-$ sim_vehicle.py -I 1 --console --out=udp:192.168.1.21:14551 --custom-location=37.890425,-76.811910,0,240
+$ sim_vehicle.py --instance=1 --sysid=1 --console --out=udp:127.0.0.1:14551 --custom-location=37.890425,-76.811910,0,240
 ```
-If you run multiple vehicles, the ID's set with the `-I` flag must be unique. In order to use this flag, make sure you have cloned the Heron Systems fork of the Ardupilot directory (see the note in the Installation section of the [ArduPilot Simulation](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation) wiki page).
+If you run multiple vehicles, the ID's set with the `--instance` and `--sysid` flags must the same for each vehicle, and unique between vehicles. For example, the above command is launching vehicle 1 with the following flags: `--instance=1 --sysid=1`. In order to run vehicle ID 2, run: 
+```
+$ sim_vehicle.py --instance=2 --sysid=2 --console --out=udp:127.0.0.1:14552 --custom-location=37.890425,-76.811910,0,240
+```
 
 If successful, you should see a terminal window and "console" window appear that resemble the screenshot below:
 ![ArduPilotSim](https://github.com/heronsystems/MACE/blob/master/docs/images/ArduPilotSim.png)
