@@ -18,8 +18,3 @@ TODO
 
 [Docker](https://github.com/heronsystems/OpenMACE/wiki/Docker)
 
-
-# Deprecated
-[Generate Octomap from Gazebo world](https://github.com/heronsystems/OpenMACE/wiki/Generate-Octomap-from-Gazebo-world)
-
-[Remote Desktop into ODROID](https://github.com/heronsystems/OpenMACE/wiki/Remote-Desktop-into-ODROID)
