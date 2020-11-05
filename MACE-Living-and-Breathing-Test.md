@@ -141,11 +141,11 @@ Change into the `ArduCopter` directory and run the `sim_vehicle.py` script with 
 
 ```
 $ cd ardupilot/ArduCopter
-$ sim_vehicle.py --instance=1 --sysid=1 --console --out=udp:127.0.0.1:14551 --custom-location=37.890425,-76.811910,0,240
+$ sim_vehicle.py --instance=1 --sysid=1 --console --out=udp:127.0.0.1:14551 --custom-location=-35.3632621,149.1652374,0,240
 ```
 If you run multiple vehicles, the ID's set with the `--instance` and `--sysid` flags must the same for each vehicle, and unique between vehicles. For example, the above command is launching vehicle 1 with the following flags: `--instance=1 --sysid=1`. In order to run vehicle ID 2, run: 
 ```
-$ sim_vehicle.py --instance=2 --sysid=2 --console --out=udp:127.0.0.1:14552 --custom-location=37.890425,-76.811910,0,240
+$ sim_vehicle.py --instance=2 --sysid=2 --console --out=udp:127.0.0.1:14552 --custom-location=-35.3632621,149.1652374,0,240
 ```
 
 If successful, you should see a terminal window and "console" window appear that resemble the screenshot below:
