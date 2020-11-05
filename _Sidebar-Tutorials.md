@@ -3,8 +3,6 @@
 
 [Install and run](https://github.com/heronsystems/OpenMACE/wiki/Install-and-Run)
 
-[ROS MACE Setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup)
-
 [MACE Living and Breathing Test](https://github.com/heronsystems/OpenMACE/wiki/MACE-Living-and-Breathing-Test)
 
 
