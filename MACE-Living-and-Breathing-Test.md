@@ -107,46 +107,21 @@ If the command executed correctly, you will see text similar to that shown below
 
 
 # <a name="gui"></a> Running the MACE GUI
-The GUI loads a separate JSON configuration file located in the root MACE directory (`MACE/GUIConfig.json`). Make sure that the IP address for the `MACEComms` matches the IP address where the MACE instance is running. An example configuration is shown below for a connection with the MACE instance we started above:
+The GUI loads a separate JSON configuration file located in the root MACE_Frontend directory (`MACE_Frontend/config.json`). Make sure that the `map_port` value equals the `SendPort` value of the MACE config file. An example configuration is shown below for a connection with the MACE instance we started above:
 
 ```json
-{
-    "MACEComms": {
-        "ipAddress": "192.168.1.21",
-		"listenPortNumber": 1234,
-		"sendPortNumber": 5678
-    },
-	"GUIInit": {
-		"mapCenter": {
-			"lat": 37.889246,
-			"lng": -76.814084
-		},
-		"mapZoom": 17
-	},
-	"VehicleSettings": {
-		"defaultTakeoffAlt": 10
-	}
-}
+{ "map_port": 8080 }
 ```
-Again, make sure the above IP address is set to the IP address of your machine.
 
 With the configuration file in place, run the MACE GUI:
-On Windows, open a command prompt and run:
-```
-$ yarn run launch
-```
- -- OR --
+Open a terminal and navigate to the `MACE_Frontend` directory to run:
 
-On Linux, open two separate terminals:
 ```
-**Terminal 1:**
-$ yarn run watch
-
-*** Terminal 2:**
-$ yarn run start
+$ cd MACE_Frontend/
+$ yarn start:app
 ```
 
-If successful, the MACE GUI will run, and you should see a blank map similar to the one below. Note that the `launch`/`start` command above may take a few moments to actually start the GUI while it waits for the watcher to start up, and you may see a white screen while the command finishes.
+If successful, the MACE GUI will run, and you should see a blank map similar to the one below. Note that the command above may take a few moments to actually start the GUI while it waits for the watcher to start up, and you may see a white screen while the command finishes.
 
 ![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
 
