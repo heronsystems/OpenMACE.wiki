@@ -125,7 +125,7 @@ If successful, the MACE GUI will run, and you should see a blank map similar to 
 
 ![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
 
-If there is a connection between the MACE GUI and the MACE instance that was started above, you should see `No vehicles currently available` printing in the MACE terminal about every second (see screenshot). In the next section, we will start a simulated vehicle to display on the GUI and talk to the MACE application.
+If MACE starts up correctly using the XML configuration file from above, you should see something similar to the screenshot below.
 
 ![NoVehicles](https://github.com/heronsystems/MACE/blob/master/docs/images/NoVehicles.png)
 
@@ -154,11 +154,11 @@ If successful, you should see a terminal window and "console" window appear that
 If the configurations were set up correctly, you should see output similar to the following in the MACE terminal:
 ![MACEConnectedVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEConnectedVehicle.png)
 
-You should also see a connected vehicle in the MACE GUI, similar to the screenshot below. Note that you most likely will not see a mission appear unless you have previously loaded the vehicle with a mission.
+You should also see a connected vehicle in the MACE GUI, similar to the screenshot below. 
 ![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle.png)
 
-If everything was set up correctly and you see a vehicle on the MACE GUI, try executing a simple command to ensure two-way communications are enabled. "Select" the vehicle by either clicking on its icon on the map, or by clicking the "HUD" on the left hand side of the screen by the vehicle ID. Once selected, an `Arm` button will appear at the bottom of the GUI. Click that button and you should see a message appear in the vehicle "HUD" that says "Arming motors." Once armed, the vehicle icon in the "HUD" should turn green for a few seconds until the motors disarm themselves for inactivity.
-
+If everything was set up correctly and you see a vehicle on the MACE GUI, try executing a simple command to ensure two-way communications are enabled. To start, we will execute a **Takeoff** command -- on the vehicle HUD on the right side of the screen, click the takeoff icon (circled in red in the below image) and then click the check mark to takeoff to the altitude shown. The vehicle should arm its motors and takeoff to a default of 10 meters (you can change the altitude in the pop up if you wish to climb to a different altitude)
+![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle_takeoffcircle_withpopup.png)
 
 # <a name="troubleshooting"></a> Troubleshooting
 A common issue when running MACE with a vehicle and a GUI is not being able to see the vehicle on the GUI. There are a few common cases:
