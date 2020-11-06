@@ -72,7 +72,7 @@ python -m mavgenerate
 ![mavgenerate UI](../../assets/mavgen/mavlink_generator.png)
 
 Generator Steps:
-1. Choose the target XML file (typically in [mace_mavlink_generator/mavlink/mace_definitions](https://github.com/MACE/tree/master/mavlink_cpp/)).
+1. Choose the target XML file (typically in [mace_mavlink_generator/mavlink/mace_definitions](https://github.com/OpenMACE/tree/master/mavlink_cpp/)).
 
    > **Note** If using a custom dialect, first copy it into the above directory (if the dialect is dependent on **common.xml** it must be located in the same directory).
 1. Choose an output directory (e.g. **mavlink/include**).
