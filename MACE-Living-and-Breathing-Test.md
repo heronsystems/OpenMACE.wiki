@@ -15,7 +15,7 @@ This test assumes that you have installed MACE and the supporting libraries. If 
 
 # <a name="mace"></a> Running MACE
 ## <a name="mace-configuration-file"></a> MACE Configuration File
-Before you run MACE, you need to make sure your configuration file is set up properly. By default, MACE loads the `Default.xml` file, located in `MACE/MaceSetup_Configs/Default.xml`. For this test, we will edit this file to connect to a simulated vehicle and the MACE GUI. Open the `Default.xml` configuration file in any text editor and change the "ListenAddress" in the `VehicleComms` module to the IP of your machine. Similarly, change the "GUIHostAddress" in the `GroundStation` module to the IP of your machine. An example XML file is shown below with "localhost" as the IP address:
+Before you run MACE, you need to make sure your configuration file is set up properly. By default, MACE loads the `Default.xml` file, located in `OpenMACE/MaceSetup_Configs/Default.xml`. For this test, we will edit this file to connect to a simulated vehicle and the MACE GUI. Open the `Default.xml` configuration file in any text editor and change the "ListenAddress" in the `VehicleComms` module to the IP of your machine. Similarly, change the "GUIHostAddress" in the `GroundStation` module to the IP of your machine. An example XML file is shown below with "localhost" as the IP address:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -84,17 +84,17 @@ With the configuration file setup, there are two ways to run the MACE applicatio
 - [Running from command line](#mace-command-line)
 
 ## <a name="mace-qt"></a> Running with Qt Creator IDE
-Open the Qt Creator IDE and load the `MACE/src.pro` file to load the MACE project. Open the `Projects` tab and select the `Run` option. In the `Command line arguments:` box, enter the relative path from the root `MACE` directory (i.e. where your `MACE_ROOT` environment variable points to) to where your desired XML configuration file is. If this box is left blank, MACE will load the configuration file `MACE/MaceSetup_Configs/Default.xml`. An example screenshot is shown below loading the `Default.xml` file.
+Open the Qt Creator IDE and load the `OpenMACE/src.pro` file to load the MACE project. Open the `Projects` tab and select the `Run` option. In the `Command line arguments:` box, enter the relative path from the root `MACE` directory (i.e. where your `MACE_ROOT` environment variable points to) to where your desired XML configuration file is. If this box is left blank, MACE will load the configuration file `OpenMACE/MaceSetup_Configs/Default.xml`. An example screenshot is shown below loading the `Default.xml` file.
 
-![Qt_RunArguments](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_RunArguments.png)
+![Qt_RunArguments](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_RunArguments.png)
 
 Once you have added the correct path to your desired configuration file, click the green "Play" button in the bottom left of the GUI to run the MACE application. You should see a command prompt open up and show text similar to that shown below:
 
-![MACE](https://github.com/heronsystems/MACE/blob/master/docs/images/MACE.png)
+![MACE](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACE.png)
 
 
 ## <a name="mace-command-line"></a> Running from command line
-Navigate to the `MACE/bin` directory and run the following command:
+Navigate to the `OpenMACE/bin` directory and run the following command:
 
 ```
 $ ./MACE MaceSetup_Configs/Default.xml
@@ -103,7 +103,7 @@ _Note that on Windows, the `./` is not necessary_
 
 If the command executed correctly, you will see text similar to that shown below:
 
-![MACE](https://github.com/heronsystems/MACE/blob/master/docs/images/MACE.png)
+![MACE](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACE.png)
 
 
 # <a name="gui"></a> Running the MACE GUI
@@ -123,7 +123,7 @@ $ yarn start:app
 
 If successful, the MACE GUI will run, and you should see a blank map similar to the one below. Note that the command above may take a few moments to actually start the GUI while it waits for the watcher to start up, and you may see a white screen while the command finishes.
 
-![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
+![BlankGUI](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/blankGUI.png)
 
 If MACE starts up correctly using the XML configuration file from above, MACE currently does not print anything new to the console as there is no vehicle started.
 
@@ -147,16 +147,16 @@ $ sim_vehicle.py --instance=2 --sysid=2 --console --out=udp:127.0.0.1:14552 --cu
 ```
 
 If successful, you should see a terminal window and "console" window appear that resemble the screenshot below:
-![ArduPilotSim](https://github.com/heronsystems/MACE/blob/master/docs/images/ArduPilotSim.png)
+![ArduPilotSim](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/ArduPilotSim.png)
 
 If the configurations were set up correctly, you should see output similar to the following in the MACE terminal:
-![MACEConnectedVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEConnectedVehicle.png)
+![MACEConnectedVehicle](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACEConnectedVehicle.png)
 
 You should also see a connected vehicle in the MACE GUI, similar to the screenshot below. 
-![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle.png)
+![MACEGUIVehicle](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACEGUIVehicle.png)
 
 If everything was set up correctly and you see a vehicle on the MACE GUI, try executing a simple command to ensure two-way communications are enabled. To start, we will execute a **Takeoff** command -- on the vehicle HUD on the right side of the screen, click the takeoff icon (circled in red in the below image) and then click the takeoff icon in the pop-up to takeoff to the altitude shown. The vehicle should arm its motors and takeoff to a default of 10 meters (you can change the altitude in the pop up if you wish to climb to a different altitude)
-![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle_takeoffcircle_withpopup.png)
+![MACEGUIVehicle](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACEGUIVehicle_takeoffcircle_withpopup.png)
 
 # <a name="troubleshooting"></a> Troubleshooting
 A common issue when running MACE with a vehicle and a GUI is not being able to see the vehicle on the GUI. There are a few common cases:
@@ -166,7 +166,7 @@ A common issue when running MACE with a vehicle and a GUI is not being able to s
 
 ***
 
-For Case #1, first check that your MACE configuration file (default is `MACE/MaceSetup_Configs/Default.xml`) is pointing to the correct vehicle. For simulated vehicles, check the `UDPParameters` for the correct IP and port combination. This IP and port combination should match the IP and port that is being output from the ArduPilot simulation. For example, if the simulated vehicle was run via the following command:
+For Case #1, first check that your MACE configuration file (default is `OpenMACE/MaceSetup_Configs/Default.xml`) is pointing to the correct vehicle. For simulated vehicles, check the `UDPParameters` for the correct IP and port combination. This IP and port combination should match the IP and port that is being output from the ArduPilot simulation. For example, if the simulated vehicle was run via the following command:
 
 ```
 $ sim_vehicle.py --console -m --out=udp:127.0.0.1:14552 --instance=2 --sysid=2
@@ -215,7 +215,7 @@ For Case #2, this typically means the IP and port combinations are incorrect for
 	</Parameter>
    </Module>
 ```
-Then on the GUI side, open the `config.json` file in the `MACE/MACE_Frontend/config` directory. This configuration should mimic the ports in the MACE XML file, and in the case of a local setup matching the above MACE Ground station setup, the file should look like:
+Then on the GUI side, open the `config.json` file in the `OpenMACE/MACE_Frontend/config` directory. This configuration should mimic the ports in the MACE XML file, and in the case of a local setup matching the above MACE Ground station setup, the file should look like:
 ```json
 { "map_port": 8080 }
 ```
