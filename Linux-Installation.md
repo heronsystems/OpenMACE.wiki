@@ -36,7 +36,7 @@ To install various third party libraries needed for MACE, you will also need to 
 ## MACE software prerequisites
 Before compiling MACE from source, you will need a few things. First, you will need Qt ([Download installer from HERE](https://www.qt.io/download-qt-installer?hsCtaTracking=9f6a2170-a938-42df-a8e2-a9f0b1d6cdce%7C6cb0de4f-9bb5-4778-ab02-bfb62735f3e5)) and the Qt Creator IDE that comes with it. MACE currently depends on minimal libraries from Qt, however the easiest way to install MACE is still to use the Qt Creator IDE. Download the default installer and follow the steps. When you get the the components screen, make sure you select `gcc` under the Qt version you prefer (other build options such as Android build components are not required). For most users, the latest version of Qt is sufficient. The screenshot below shows an example of the components menu--note that the version numbers of Qt and gcc may not be up to date, this is just an example:
 
-![QtInstaller_Linux](https://github.com/heronsystems/MACE/blob/master/docs/images/QtInstaller_Linux.png)
+![QtInstaller_Linux](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/QtInstaller_Linux.png)
 
 If you choose to install Qt using a method other than the online installer, you may need to install other build tools. However, this installation has not been tested without using the default Qt installation steps.
 
@@ -59,8 +59,8 @@ In order to build MACE, we must add a the `MACE_ROOT` environment variable to bu
 Add an environment variable `MACE_ROOT` set to that root such that `%MACE_ROOT%/include` and `%MACE_ROOT%/lib` resolves to the appropriate directories. Add the following lines to your `~/.bashrc` file:
 
 ```
-export MACE_ROOT=/home/user/_code/MACE
-export PATH=$PATH:/home/user/_code/MACE/lib
+export MACE_ROOT=/home/user/_code/OpenMACE
+export PATH=$PATH:/home/user/_code/OpenMACE/lib
 ```
 
 Make sure to change the paths to where you cloned MACE (i.e. replace `/home/user/_code` with your directory structure). Also, run `source ~/.bashrc` for the changes to take effect.
@@ -68,14 +68,14 @@ Make sure to change the paths to where you cloned MACE (i.e. replace `/home/user
 #### <a name="qt-ide-env-vars"></a> Setting in the Qt Creator IDE build environment
 In the Qt Creator IDE with the MACE project open, set the MACE_ROOT environment using the interface in the "Projects" tab (see screenshot below).
 
-![EnvironmentVariables_Qt](https://github.com/heronsystems/MACE/blob/master/docs/images/EnvironmentVariables_Qt.png)
+![EnvironmentVariables_Qt](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/EnvironmentVariables_Qt.png)
 
 ### <a name="installing-tools"></a> Tools libraries
 Prior to building MACE, there are third party Tools libraries that must be installed. Follow the instructions on the wiki to install each library ([Installing Tools Libraries](https://github.com/heronsystems/OpenMACE/wiki/Installing-Tools-Libraries));
 
 
 ### <a name="mace-build"></a> Building the MACE application
-Similar to the `MACEDigiWrapper` build steps above, you will need to add `MACE/bin`, `MACE/include`, and `MACE/lib` directories.
+Similar to the `MACEDigiWrapper` build steps above, you will need to add `OpenMACE/bin`, `OpenMACE/include`, and `OpenMACE/lib` directories.
 
 There are two options when building the MACE application. Follow the instructions for your preferred method:
 
@@ -85,9 +85,9 @@ There are two options when building the MACE application. Follow the instruction
 #### <a name="mace-qt-build"></a> Building with Qt Creator IDE
 After making those directories, go to the `Projects` tab and select `Build`. Add a build step using the dropdown and select `Make`. In the `Make arguments:` box, add `install`. Generated headers and libraries should install to the `/include` and `/lib` directories off the root of the project made prior to building (See the screenshots above in the [Build steps -> Digimesh Library](#digimesh-qt-build) section for more detail).
 
-Using the Qt Creator IDE, open the `MACE/src.pro` file, making sure to configure the project using a `gcc` enabled kit. Next, right click on the top level `src` directory and run `QMake`. Once this finishes, right click and run `Build` on the entire project. Note that this may take a while.
+Using the Qt Creator IDE, open the `OpenMACE/src.pro` file, making sure to configure the project using a `gcc` enabled kit. Next, right click on the top level `src` directory and run `QMake`. Once this finishes, right click and run `Build` on the entire project. Note that this may take a while.
 
-![Qt_RightClick](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_RightClick.png)
+![Qt_RightClick](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_RightClick.png)
 
 
 #### <a name="mace-command-line-build"></a> Building with Command Line
@@ -102,9 +102,9 @@ $ make
 $ make install
 ```
 
-To make library installs easier, we first want to add a `*.conf` file that points to `MACE/lib` directories. In the example below, `MACE` was cloned in the `/_code` directory. Make sure to replace this with the appropriate path. This will allow us to "install" MACE libraries in order to run MACE via the command line.
+To make library installs easier, we first want to add a `*.conf` file that points to `OpenMACE/lib` directories. In the example below, `MACE` was cloned in the `/_code` directory. Make sure to replace this with the appropriate path. This will allow us to "install" MACE libraries in order to run MACE via the command line.
 ```
-$ echo "/_code/MACE/lib" > /etc/ld.so.conf.d/MACE.conf
+$ echo "/_code/OpenMACE/lib" > /etc/ld.so.conf.d/MACE.conf
 ```
 After building any changes in the `MACE` libraries, run the following command:
 ```
@@ -112,7 +112,7 @@ $ sudo ldconfig
 ```
 
 ## <a name="gui"></a> MACE GUI
-To run the MACE GUI, you will need [NodeJS](https://nodejs.org/en/) installed and configured as well as [Yarn](https://yarnpkg.com/en/docs/getting-started). Once configured, navigate to `MACE/MACE_Frontend/` and run `yarn install`. Once the installer installs the required Node packages, run the following commands.
+To run the MACE GUI, you will need [NodeJS](https://nodejs.org/en/) installed and configured as well as [Yarn](https://yarnpkg.com/en/docs/getting-started). Once configured, navigate to `OpenMACE/MACE_Frontend/` and run `yarn install`. Once the installer installs the required Node packages, run the following commands.
 
 Open a terminal and run:
 ```
@@ -121,7 +121,7 @@ $ yarn start:app
 
 If successful, the MACE GUI will run, and you should see a blank map similar to the one below. Note that the `yarn start:app` command above may take a few moments to actually start the GUI while it waits for the `watch` command to finish, and you may see a white screen while the command finishes.
 
-![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
+![BlankGUI](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/blankGUI.png)
 
 
 # <a name="run-mace"></a> MACE Living and Breathing test
